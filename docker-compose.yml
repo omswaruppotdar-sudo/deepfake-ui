@@ -1,0 +1,27 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    container_name: deepshield-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=./model/weights/your_model.pth
+      - MODEL_ARCH=efficientnet_b4
+      - DEVICE=auto
+      - ADMIN_KEY=change-me-in-production
+      - CORS_ORIGINS=http://localhost:3000
+    volumes:
+      - ./backend/model/weights:/app/model/weights
+      - ./backend/uploads:/app/uploads
+      - ./backend/logs:/app/logs
+
+  frontend:
+    build: ./frontend
+    container_name: deepshield-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
